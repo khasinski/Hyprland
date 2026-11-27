@@ -20,6 +20,8 @@ void CWorkspaceSwipeGesture::cancel() {
 
 void CWorkspaceSwipeGesture::begin(const ITrackpadGesture::STrackpadGestureBegin& e) {
     cancel();
+    if (e.swipe)
+        m_velocity.reset(e.swipe->timeMs);
     ITrackpadGesture::begin(e);
 
     static auto PSWIPENEW = CConfigValue<Config::BOOL>("gestures:workspace_swipe_create_new");
@@ -53,6 +55,8 @@ void CWorkspaceSwipeGesture::update(const ITrackpadGesture::STrackpadGestureUpda
     static auto  PSWIPEINVR = CConfigValue<Config::BOOL>("gestures:workspace_swipe_invert");
 
     const double D = g_pUnifiedWorkspaceSwipe->m_delta + (*PSWIPEINVR ? -DELTA : DELTA);
+    if (e.swipe)
+        m_velocity.update(e.swipe->timeMs, D - g_pUnifiedWorkspaceSwipe->m_delta);
     g_pUnifiedWorkspaceSwipe->update(D);
 }
 
@@ -62,7 +66,12 @@ void CWorkspaceSwipeGesture::end(const ITrackpadGesture::STrackpadGestureEnd& e)
     if (!SESSION || SESSION != g_pUnifiedWorkspaceSwipe->sessionID())
         return;
 
-    g_pUnifiedWorkspaceSwipe->end();
+    static auto SPEED = CConfigValue<Config::INTEGER>("gestures:workspace_swipe_release_speed");
+    if (e.swipe && *SPEED > 0) {
+        const double velocity = m_velocity.at(e.swipe->timeMs);
+        g_pUnifiedWorkspaceSwipe->endSegment(!e.swipe->cancelled && velocity * g_pUnifiedWorkspaceSwipe->m_delta > 0 && std::abs(velocity) >= *SPEED);
+    } else
+        g_pUnifiedWorkspaceSwipe->end();
 }
 
 bool CWorkspaceSwipeGesture::isDirectionSensitive() {

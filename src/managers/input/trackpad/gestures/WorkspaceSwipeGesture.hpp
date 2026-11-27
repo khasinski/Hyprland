@@ -2,6 +2,7 @@
 
 #include "ITrackpadGesture.hpp"
 #include "../../../../desktop/DesktopTypes.hpp"
+#include "../../WorkspaceSwipeVelocity.hpp"
 #include <cstdint>
 
 class CWorkspaceSwipeGesture : public ITrackpadGesture {
@@ -18,5 +19,6 @@ class CWorkspaceSwipeGesture : public ITrackpadGesture {
   private:
     void     cancel();
 
+    Input::CWorkspaceSwipeVelocity m_velocity;
     uint64_t m_sessionID = 0;
 };

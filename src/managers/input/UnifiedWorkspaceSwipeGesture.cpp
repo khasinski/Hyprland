@@ -355,7 +355,7 @@ void CUnifiedWorkspaceSwipeGesture::end() {
     endSegment();
 }
 
-bool CUnifiedWorkspaceSwipeGesture::endSegment() {
+bool CUnifiedWorkspaceSwipeGesture::endSegment(std::optional<bool> force) {
     if (!isGestureInProgress())
         return false;
     if (!validOrigin()) {
@@ -404,7 +404,7 @@ bool CUnifiedWorkspaceSwipeGesture::endSegment() {
     const auto XDISTANCE          = m_monitor->m_size.x + *PWORKSPACEGAP;
     const auto YDISTANCE          = m_monitor->m_size.y + *PWORKSPACEGAP;
 
-    if ((abs(m_delta) < SWIPEDISTANCE * *PSWIPEPERC && (*PSWIPEFORC == 0 || (*PSWIPEFORC != 0 && m_avgSpeed < *PSWIPEFORC))) || abs(m_delta) < 2) {
+    if ((abs(m_delta) < SWIPEDISTANCE * *PSWIPEPERC && !force.value_or(*PSWIPEFORC != 0 && m_avgSpeed >= *PSWIPEFORC)) || abs(m_delta) < 2) {
         // revert
         if (abs(m_delta) < 2) {
             if (PWORKSPACEL != m_workspaceBegin)

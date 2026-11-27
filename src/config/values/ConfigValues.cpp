@@ -497,6 +497,7 @@ std::vector<SP<IValue>> Values::getConfigValues() {
         MS<Bool>("gestures:workspace_swipe_touch", "enable workspace swiping from the edge of a touchscreen", false),
         MS<Bool>("gestures:workspace_swipe_invert", "invert the direction (touchpad only)", true),
         MS<Bool>("gestures:workspace_swipe_touch_invert", "invert the direction (touchscreen only)", false),
+        MS<Int>("gestures:workspace_swipe_release_speed", "touchpad release speed in pixels per second to force a workspace change. 0 uses workspace_swipe_min_speed_to_force.", 0, {.min = 0, .max = 100000}),
         MS<Int>("gestures:workspace_swipe_min_speed_to_force", "minimum speed in px per timepoint to force the change ignoring cancel_ratio.", 30, {.min = 0, .max = 200}),
         MS<Float>("gestures:workspace_swipe_cancel_ratio", "how much the swipe has to proceed in order to commence it.", 0.5, {.min = 0, .max = 1}),
         MS<Bool>("gestures:workspace_swipe_create_new", "whether a swipe right on the last workspace should create a new one.", true),

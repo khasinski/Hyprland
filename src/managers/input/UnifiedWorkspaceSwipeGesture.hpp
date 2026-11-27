@@ -39,7 +39,7 @@ class CUnifiedWorkspaceSwipeGesture {
     void                      reset();
     void                      resetListeners();
     bool                      validOrigin() const;
-    bool                      endSegment();
+    bool                      endSegment(std::optional<bool> force = std::nullopt);
 
     std::vector<SParticipant> m_participants;
     PHLWORKSPACE              m_workspaceBegin = nullptr;
