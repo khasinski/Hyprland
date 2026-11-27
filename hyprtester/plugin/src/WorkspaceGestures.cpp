@@ -183,7 +183,7 @@ namespace WorkspaceGestures {
             return luaL_error(L, "Prepare a fixture and end the previous swipe before beginning");
         g_fingers = sc<uint32_t>(FINGERS);
         g_swiping = true;
-        g_pTrackpadGestures->gestureBegin(IPointer::SSwipeBeginEvent{.fingers = g_fingers});
+        g_pTrackpadGestures->gestureBegin(IPointer::SSwipeBeginEvent{.timeMs = sc<uint32_t>(luaL_optinteger(L, 2, 0)), .fingers = g_fingers});
         return 0;
     }
 
@@ -192,7 +192,7 @@ namespace WorkspaceGestures {
         if (!g_swiping || !std::isfinite(DELTA))
             return luaL_error(L, "Expected an active staged swipe and a finite delta");
         // Backend deltas are incremental; the real workspace gesture accumulates them.
-        g_pTrackpadGestures->gestureUpdate(IPointer::SSwipeUpdateEvent{.fingers = g_fingers, .delta = {DELTA, 0.0}});
+        g_pTrackpadGestures->gestureUpdate(IPointer::SSwipeUpdateEvent{.timeMs = sc<uint32_t>(luaL_optinteger(L, 2, 0)), .fingers = g_fingers, .delta = {DELTA, 0.0}});
         return 0;
     }
 
@@ -200,7 +200,7 @@ namespace WorkspaceGestures {
         luaL_checktype(L, 1, LUA_TBOOLEAN);
         if (!g_swiping)
             return luaL_error(L, "No staged swipe to end");
-        g_pTrackpadGestures->gestureEnd(IPointer::SSwipeEndEvent{.cancelled = sc<bool>(lua_toboolean(L, 1))});
+        g_pTrackpadGestures->gestureEnd(IPointer::SSwipeEndEvent{.timeMs = sc<uint32_t>(luaL_optinteger(L, 2, 0)), .cancelled = sc<bool>(lua_toboolean(L, 1))});
         g_swiping = false;
         return 0;
     }

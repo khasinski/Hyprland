@@ -21,7 +21,7 @@ void CWorkspaceSwipeGesture::cancel() {
 void CWorkspaceSwipeGesture::begin(const ITrackpadGesture::STrackpadGestureBegin& e) {
     cancel();
     if (e.swipe)
-        m_velocity.reset(e.swipe->timeMs);
+        m_velocity.reset(e.previousSwipeTimeMs);
     ITrackpadGesture::begin(e);
 
     static auto PSWIPENEW = CConfigValue<Config::BOOL>("gestures:workspace_swipe_create_new");

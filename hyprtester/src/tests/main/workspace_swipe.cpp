@@ -22,6 +22,7 @@ namespace WorkspaceSwipeTests {
                 workspace_swipe_distance = 300,
                 workspace_swipe_cancel_ratio = 0.5,
                 workspace_swipe_min_speed_to_force = 0,
+                workspace_swipe_release_speed = 0,
                 workspace_swipe_direction_lock = false,
                 workspace_swipe_forever = false,
                 workspace_swipe_invert = false,
@@ -353,6 +354,29 @@ namespace WorkspaceSwipeTests {
             p.swipe_end(false)
             neutral(origin, false)
             eq(snapshot(right).forced, false, 'preview force released below two-pixel floor')
+        )"));
+
+        OK(run(R"(
+            hl.config({ gestures = { workspace_swipe_release_speed = 500 } })
+            p.swipe_begin(9, 1000)
+            p.swipe_update(45, 1016)
+            p.swipe_end(false, 1016)
+            neutral(right, false)
+        )"));
+        OK(run(R"(
+            hl.config({ gestures = { workspace_swipe_release_speed = 500 } })
+            p.swipe_begin(9, 1000)
+            p.swipe_update(-45, 1016)
+            p.swipe_end(false, 1216)
+            neutral(origin, false)
+        )"));
+        OK(run(R"(
+            hl.config({ gestures = { workspace_swipe_release_speed = 500 } })
+            p.swipe_begin(9, 1000)
+            p.swipe_update(90, 1032)
+            p.swipe_update(-60, 1048)
+            p.swipe_end(false, 1048)
+            neutral(origin, false)
         )"));
     }
 

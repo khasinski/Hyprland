@@ -9,10 +9,11 @@ class ITrackpadGesture {
 
     struct STrackpadGestureBegin {
         // this has update because we wait for the delta
-        const IPointer::SSwipeUpdateEvent* swipe     = nullptr;
-        const IPointer::SPinchUpdateEvent* pinch     = nullptr;
-        eTrackpadGestureDirection          direction = TRACKPAD_GESTURE_DIR_NONE;
-        float                              scale     = 1.F;
+        const IPointer::SSwipeUpdateEvent* swipe               = nullptr;
+        const IPointer::SPinchUpdateEvent* pinch               = nullptr;
+        eTrackpadGestureDirection          direction           = TRACKPAD_GESTURE_DIR_NONE;
+        float                              scale               = 1.F;
+        uint32_t                           previousSwipeTimeMs = 0;
     };
 
     struct STrackpadGestureUpdate {

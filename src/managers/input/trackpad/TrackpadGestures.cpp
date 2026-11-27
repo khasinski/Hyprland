@@ -114,7 +114,7 @@ void CTrackpadGestures::gestureBegin(const IPointer::SSwipeBeginEvent& e) {
     m_gestureFindFailed = false;
     m_currentTotalDelta = {};
 
-    // nothing here. We need to wait for the first update to determine the delta.
+    m_previousSwipeTimeMs = e.timeMs;
 }
 
 void CTrackpadGestures::gestureUpdate(const IPointer::SSwipeUpdateEvent& e) {
@@ -123,6 +123,7 @@ void CTrackpadGestures::gestureUpdate(const IPointer::SSwipeUpdateEvent& e) {
     if (m_gestureFindFailed)
         return;
 
+    const auto previousTime = std::exchange(m_previousSwipeTimeMs, e.timeMs);
     m_currentTotalDelta += e.delta;
 
     // 5 was chosen because I felt like that's a good number.
@@ -159,7 +160,7 @@ void CTrackpadGestures::gestureUpdate(const IPointer::SSwipeUpdateEvent& e) {
 
             m_activeGesture     = g;
             g->currentDirection = g->gesture->isDirectionSensitive() ? g->direction : direction;
-            m_activeGesture->gesture->begin({.swipe = &e, .direction = direction, .scale = g->deltaScale});
+            m_activeGesture->gesture->begin({.swipe = &e, .direction = direction, .scale = g->deltaScale, .previousSwipeTimeMs = previousTime});
             break;
         }
 

@@ -40,9 +40,10 @@ class CTrackpadGestures {
 
     std::vector<SP<SGestureData>> m_gestures;
 
-    Vector2D                      m_currentTotalDelta = {};
-    SP<SGestureData>              m_activeGesture     = nullptr;
-    bool                          m_gestureFindFailed = false;
+    uint32_t                      m_previousSwipeTimeMs = 0;
+    Vector2D                      m_currentTotalDelta   = {};
+    SP<SGestureData>              m_activeGesture       = nullptr;
+    bool                          m_gestureFindFailed   = false;
 };
 
 inline UP<CTrackpadGestures> g_pTrackpadGestures = makeUnique<CTrackpadGestures>();

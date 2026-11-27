@@ -17,8 +17,8 @@ class CWorkspaceSwipeGesture : public ITrackpadGesture {
     virtual bool isDirectionSensitive();
 
   private:
-    void     cancel();
+    void                           cancel();
 
     Input::CWorkspaceSwipeVelocity m_velocity;
-    uint64_t m_sessionID = 0;
+    uint64_t                       m_sessionID = 0;
 };
