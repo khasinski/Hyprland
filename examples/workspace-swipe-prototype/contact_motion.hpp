@@ -2,8 +2,8 @@
 #include <algorithm>
 #include <cmath>
 
-struct HorizontalContacts {
-    int count = 0, left = 0, right = 0;
+struct SHorizontalContacts {
+    int  count = 0, left = 0, right = 0;
 
     void add(double dxMM, double dyMM) {
         ++count;

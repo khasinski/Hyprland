@@ -1,28 +1,28 @@
 #include "contact_motion.hpp"
-#include <cassert>
+#include <gtest/gtest.h>
 
-int main() {
+TEST(WorkspaceSwipePrototype, ContactRecognition) {
     for (int sign : {-1, 1}) {
-        HorizontalContacts movement;
+        SHorizontalContacts movement;
         movement.add(sign * 2, 0);
         movement.add(sign * 2, 0);
-        assert(!movement.matches());
+        EXPECT_TRUE(!movement.matches());
         movement.add(0, 0);
-        assert(movement.matches());
+        EXPECT_TRUE(movement.matches());
         movement.add(sign * 2, 0);
-        assert(movement.matches());
+        EXPECT_TRUE(movement.matches());
         movement.add(sign * 2, 0);
-        assert(!movement.matches());
+        EXPECT_TRUE(!movement.matches());
     }
     for (const auto extra : {0., -3.}) {
-        HorizontalContacts movement;
+        SHorizontalContacts movement;
         movement.add(3, 0);
         movement.add(extra == 0 ? 1 : 3, 0);
         movement.add(extra, 0);
-        assert(!movement.matches());
+        EXPECT_TRUE(!movement.matches());
     }
-    HorizontalContacts vertical;
+    SHorizontalContacts vertical;
     for (int i = 0; i < 3; ++i)
         vertical.add(2, 3);
-    assert(!vertical.matches());
+    EXPECT_TRUE(!vertical.matches());
 }
